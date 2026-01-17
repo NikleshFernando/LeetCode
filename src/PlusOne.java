@@ -1,41 +1,54 @@
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+import java.util.Stack;
 
 public class PlusOne {
 
     public static void main(String[] args){
 
-        int[] q = {9};
+        int[] q = {1,2,3};
 
         int[] answer = plusOne(q);
 
         System.out.println(Arrays.toString(answer));
-
     }
 
     public static int[] plusOne(int[] digits){
 
-        ArrayList<Integer> arrayList = new ArrayList<>();
+        Stack<Integer> answerStack = new Stack<>();
 
-        for(int i = 0; i < digits.length ; i++){
-            if(i == digits.length -1){
-                if(digits[i] == 9){
-                    arrayList.add(1);
-                    arrayList.add(0);
-                    break;
-                }else{
-                    arrayList.add(digits[i] + 1);
-                    break;
-                }
+        int carry = 0;
+
+        int lastIndex = digits[digits.length - 1];
+
+        if(lastIndex + 1 == 10){
+            answerStack.add(0);
+            carry = 1;
+        }else{
+            answerStack.add(digits[digits.length - 1 ]+1);
+        }
+
+        for(int i = digits.length -2; i >= 0; i--){
+            if(digits[i] + carry == 10){
+                answerStack.add(0);
+                carry = 1;
+            }else{
+                answerStack.add(digits[i]+carry);
+                carry = 0;
             }
-            arrayList.add(digits[i]);
         }
-        int[] answer = new int[arrayList.size()];
-        for(int i = 0; i < arrayList.size() ; i++){
-            answer[i] = arrayList.get(i);
+        if(carry == 1){
+            answerStack.add(carry);
         }
 
-        return answer;
+        int[] finalAnswer = new int[answerStack.size()];
+
+        int size = answerStack.size();
+
+        for(int j = 0; j < size ; j++){
+            finalAnswer[j] = answerStack.pop();
+        }
+
+        return finalAnswer;
+
     }
 }
